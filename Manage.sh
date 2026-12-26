@@ -1,0 +1,63 @@
+#!/bin/bash
+while true
+do
+    echo ""
+    echo "SYSTEM MANAGEMENT MENU"
+    echo "======================"
+    echo "1. List files"
+    echo "2. Create a file"
+    echo "3. Delete a file"
+    echo "4. Create a user"
+    echo "5. Create a group"
+    echo "6. Add user to group"
+    echo "7. Exit"
+    echo -n "Enter your choice: "
+    read choice
+
+    case $choice in
+        1)
+            echo "Listing files..."
+            ls -l
+            ;;
+        2)
+            echo -n "Enter filename to create: "
+            read fname
+            touch "$fname"
+            echo "File '$fname' created."
+            ;;
+        3)
+            echo -n "Enter filename to delete: "
+            read dname
+            rm -f "$dname"
+            echo "File '$dname' deleted."
+            ;;
+        4)
+            echo -n "Enter username to create: "
+            read uname
+            sudo useradd "$uname"
+            echo "User '$uname' created."
+            ;;
+        5)
+            echo -n "Enter group name to create: "
+            read gname
+            sudo groupadd "$gname"
+            echo "Group '$gname' created."
+            ;;
+        6)
+            echo -n "Enter username: "
+            read u
+            echo -n "Enter group name: "
+            read g
+            sudo usermod -aG "$g" "$u"
+            echo "User '$u' added to group '$g'."
+            ;;
+        7)
+            echo "Exiting program!"
+            exit
+            ;;
+        *)
+            echo "Invalid choice. Try again!"
+            ;;
+    esac
+    echo ""
+done
